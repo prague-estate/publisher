@@ -5,7 +5,7 @@ import logging
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, LabeledPrice, Message, PreCheckoutQuery
 
-from publisher.components import heleket_provider, presenter, storage, translation, types
+from publisher.components import presenter, storage, translation, types
 from publisher.components.notifications import send_logs_notification
 from publisher.settings import app_settings, prices_settings
 
@@ -62,20 +62,6 @@ async def buy(query: CallbackQuery) -> None:
     kb = [
         [InlineKeyboardButton(text=translation.get_i8n_text('payment.button.xtr', settings.lang), pay=True)],
     ]
-
-    if app_settings.CRYPTO_PAYMENTS_ENABLED:
-        crypto_pay_link = heleket_provider.create_invoice(
-            order_id=invoice_hash,
-            amount_usdt=price.cost_usdt,
-        )
-        if crypto_pay_link:
-            kb.append([
-                InlineKeyboardButton(
-                    text=translation.get_i8n_text('payment.button.crypto', settings.lang),
-                    url=crypto_pay_link,
-                ),
-            ])
-            logger.info('crypto pay link {0}'.format(crypto_pay_link))
 
     logger.info('sent invoice {0}, {1}, {2}'.format(
         invoice_hash,
