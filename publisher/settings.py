@@ -1,6 +1,5 @@
 """Application settings."""
 import os
-from decimal import Decimal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings
@@ -20,7 +19,6 @@ class AppSettings(BaseSettings, extra='ignore'):
 
     DEBUG: bool = Field(default=False)
     BOT_TOKEN: str
-    BOT_LINK: str = 'https://t.me/PragueEstateBot'
     TIMEOUT: int = 35
     PUBLISH_CHANNEL_SALE_ID: int = Field(default=-1002190184244)
     PUBLISH_CHANNEL_LEASE_ID: int = Field(default=-1002199845067)
@@ -35,12 +33,6 @@ class AppSettings(BaseSettings, extra='ignore'):
     API_TOKEN: str = Field(default='dev-token')
     API_URL: str = Field(default='http://127.0.0.1:9001')
     REDIS_DSN: str = Field('redis://localhost:6379/1')
-
-    # Heleket merchant
-    HELEKET_WEBHOOK_CALLBACK_HOST: str = Field(default='http://127.0.0.1:9002')
-    HELEKET_MERCHANT_ID: str = '65ba9bc4-40b6-4a6b-8a39-34e0cf6b041d'
-    HELEKET_API_KEY: str = Field()
-    HELEKET_WEBHOOK_IP: str = '31.133.220.8'
 
     ADMINS: str = ''
 
@@ -73,7 +65,6 @@ class AppSettings(BaseSettings, extra='ignore'):
         'en',  # default
         'ru',
     ]
-    CRYPTO_PAYMENTS_ENABLED: bool = Field(default=True)
 
     def is_admin(self, user_id: int) -> bool:
         """Check the user is admin or not."""
@@ -85,13 +76,13 @@ app_settings = AppSettings(
 )
 
 _raw_prices = [
-    Price(cost=99, cost_usdt=Decimal('3.0'), days=7, slug='price.week'),
-    Price(cost=299, cost_usdt=Decimal('8.0'), days=31, slug='price.month'),
-    Price(cost=1499, cost_usdt=Decimal('49.0'), days=365, slug='price.year'),
+    Price(cost=99, days=7, slug='price.week'),
+    Price(cost=299, days=31, slug='price.month'),
+    Price(cost=1499, days=365, slug='price.year'),
 ]
 if app_settings.DEBUG:
     _raw_prices.append(
-        Price(cost=1, cost_usdt=Decimal('1'), days=7, slug='price.test'),
+        Price(cost=1, days=7, slug='price.test'),
     )
 
 prices_settings = {
